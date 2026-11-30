@@ -1,0 +1,68 @@
+classDiagram
+direction LR
+class Usuario {
+  +int id
+  +string nome
+  +string email
+  -string senha (hash scrypt)
+  +Perfil perfil
+  +bool deveTrocarSenha
+}
+class Categoria {
+  +int id
+  +string nome
+}
+class Produto {
+  +int id
+  +string nome
+  +string descricao
+  +Decimal preco
+  +int estoque
+  +string imagemUrl
+  +bool ativo
+}
+class Pedido {
+  +int id
+  +string clienteNome
+  +string clienteContato
+  +string observacao
+  +StatusPedido status
+  +DiaFeira retirada
+  +Decimal total
+}
+class ItemPedido {
+  +int quantidade
+  +Decimal precoUnitario
+  +Decimal subtotal
+}
+class Mensagem {
+  +int id
+  +string nome
+  +string email
+  +string texto
+  +bool lida
+}
+class Perfil {
+  <<enumeration>>
+  ADMIN
+  OPERADOR
+}
+class StatusPedido {
+  <<enumeration>>
+  PENDENTE
+  CONFIRMADO
+  ENTREGUE
+  CANCELADO
+}
+class DiaFeira {
+  <<enumeration>>
+  QUARTA
+  SABADO
+}
+Categoria "1" o-- "0..*" Produto : classifica
+Pedido "1" *-- "1..*" ItemPedido : compõe
+Produto "1" <-- "0..*" ItemPedido : referencia
+Pedido "N" .. "N" Produto : via ItemPedido
+Usuario --> Perfil
+Pedido --> StatusPedido
+Pedido --> DiaFeira

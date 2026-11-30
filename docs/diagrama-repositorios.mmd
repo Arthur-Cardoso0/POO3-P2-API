@@ -1,0 +1,72 @@
+classDiagram
+direction TB
+class IRepository~T,TCriar~ {
+  <<interface>>
+  +buscarPorId(id) T
+  +criar(dados) T
+}
+class IListavel~T,TFiltro~ {
+  <<interface>>
+  +listar(filtro) PaginatedResponse~T~
+}
+class RepositorioBase~T,TCriar~ {
+  <<abstract>>
+  #entidade string
+  +obter(id) T
+}
+class ProdutoRepository {
+  <<abstract>>
+  +atualizar(id, dados)
+}
+class PedidoRepository {
+  <<abstract>>
+  +atualizarStatus(id, status)
+  +cancelar(id)
+}
+class UsuarioRepository {
+  <<abstract>>
+  +buscarPorEmail(email)
+  +atualizarSenha(id, hash, deveTrocar)
+  +contarPorPerfil(perfil)
+}
+class CategoriaRepository {
+  <<abstract>>
+  +buscarPorNome(nome)
+}
+class MensagemRepository {
+  <<abstract>>
+  +marcarComoLida(id)
+}
+class PrismaProdutoRepository
+class PrismaPedidoRepository
+class PrismaUsuarioRepository
+class PrismaCategoriaRepository
+class PrismaMensagemRepository
+class PrismaService
+IRepository <|.. RepositorioBase
+RepositorioBase <|-- ProdutoRepository
+RepositorioBase <|-- PedidoRepository
+RepositorioBase <|-- UsuarioRepository
+RepositorioBase <|-- CategoriaRepository
+RepositorioBase <|-- MensagemRepository
+IListavel <|.. ProdutoRepository
+IListavel <|.. PedidoRepository
+IListavel <|.. MensagemRepository
+ProdutoRepository <|-- PrismaProdutoRepository
+PedidoRepository <|-- PrismaPedidoRepository
+UsuarioRepository <|-- PrismaUsuarioRepository
+CategoriaRepository <|-- PrismaCategoriaRepository
+MensagemRepository <|-- PrismaMensagemRepository
+PrismaProdutoRepository --> PrismaService
+PrismaPedidoRepository --> PrismaService
+PrismaUsuarioRepository --> PrismaService
+
+class RelatorioRepository {
+  <<abstract>>
+  +vendasPorProduto()
+  +pedidosPorStatus()
+  +estoqueBaixo(limite)
+  +separacao(dia)
+}
+RelatorioRepository <|-- PrismaRelatorioRepository
+PrismaRelatorioRepository --> PrismaService
