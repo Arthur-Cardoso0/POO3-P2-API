@@ -81,3 +81,19 @@ Regras:
 - Tudo ou nada: se houver qualquer erro (preço ou estoque inválido, etc.), nada é gravado e o comando lista as linhas com problema (o nº é o mesmo da linha na planilha).
 - `--pular-incompletos` ignora as linhas sem preço **e** sem estoque (produtos que o feirante ainda não preencheu). Sem essa opção, elas viram erro.
 - Funciona em produção: use o `DATABASE_URL` do banco publicado. Pode ser repetido a cada semana para atualizar preços e estoque.
+
+## Diagramas
+
+Gerados a partir do código (fontes Mermaid `.mmd` na mesma pasta, editáveis).
+
+### Modelo de domínio
+![Modelo de domínio](docs/diagrama-dominio.png)
+
+### Repositórios (abstração e herança)
+![Repositórios](docs/diagrama-repositorios.png)
+
+### Camadas (controller → service → repositório)
+![Camadas](docs/diagrama-camadas.png)
+
+### Hierarquia de erros de domínio
+![Erros](docs/diagrama-erros.png)

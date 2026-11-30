@@ -1,0 +1,43 @@
+classDiagram
+direction LR
+class ProdutosController
+class ProdutosAdminController
+class PedidosController
+class UsuariosController
+class AuthController
+class CategoriasController
+class MensagensController
+class RelatoriosController
+class ProdutosService
+class PedidosService
+class UsuariosService
+class AuthService
+class CategoriasService
+class MensagensService
+class TokenService
+class PasswordHasher
+class AuthGuard
+class ProdutoRepository { <<abstract>> }
+class PedidoRepository { <<abstract>> }
+class UsuarioRepository { <<abstract>> }
+class CategoriaRepository { <<abstract>> }
+class MensagemRepository { <<abstract>> }
+class RelatorioRepository { <<abstract>> }
+ProdutosController --> ProdutosService
+ProdutosAdminController --> ProdutosService
+PedidosController --> PedidosService
+UsuariosController --> UsuariosService
+AuthController --> AuthService
+CategoriasController --> CategoriasService
+MensagensController --> MensagensService
+RelatoriosController --> RelatorioRepository
+ProdutosService --> ProdutoRepository
+ProdutosService --> CategoriaRepository
+PedidosService --> PedidoRepository
+UsuariosService --> UsuarioRepository
+CategoriasService --> CategoriaRepository
+MensagensService --> MensagemRepository
+AuthService --> UsuarioRepository
+AuthService --> TokenService
+AuthService --> PasswordHasher
+AuthGuard --> TokenService

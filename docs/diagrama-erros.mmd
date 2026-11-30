@@ -1,0 +1,20 @@
+classDiagram
+direction TB
+class Error
+class DomainError {
+  <<abstract>>
+  +status number
+  +code string
+}
+Error <|-- DomainError
+DomainError <|-- NotFoundError : 404
+DomainError <|-- ConflictError : 409
+DomainError <|-- EstoqueInsuficienteError : 409
+DomainError <|-- BusinessRuleError : 422
+DomainError <|-- UnauthorizedError : 401
+DomainError <|-- ForbiddenError : 403
+DomainError <|-- TrocaDeSenhaObrigatoriaError : 403
+class DomainErrorFilter {
+  +catch(erro, host)
+}
+DomainErrorFilter ..> DomainError : converte em HTTP
