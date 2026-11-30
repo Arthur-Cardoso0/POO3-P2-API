@@ -40,6 +40,7 @@ export type UsuarioMinAggregateOutputType = {
   email: string | null
   senha: string | null
   perfil: $Enums.Perfil | null
+  deveTrocarSenha: boolean | null
   criadoEm: Date | null
   atualizadoEm: Date | null
 }
@@ -50,6 +51,7 @@ export type UsuarioMaxAggregateOutputType = {
   email: string | null
   senha: string | null
   perfil: $Enums.Perfil | null
+  deveTrocarSenha: boolean | null
   criadoEm: Date | null
   atualizadoEm: Date | null
 }
@@ -60,6 +62,7 @@ export type UsuarioCountAggregateOutputType = {
   email: number
   senha: number
   perfil: number
+  deveTrocarSenha: number
   criadoEm: number
   atualizadoEm: number
   _all: number
@@ -80,6 +83,7 @@ export type UsuarioMinAggregateInputType = {
   email?: true
   senha?: true
   perfil?: true
+  deveTrocarSenha?: true
   criadoEm?: true
   atualizadoEm?: true
 }
@@ -90,6 +94,7 @@ export type UsuarioMaxAggregateInputType = {
   email?: true
   senha?: true
   perfil?: true
+  deveTrocarSenha?: true
   criadoEm?: true
   atualizadoEm?: true
 }
@@ -100,6 +105,7 @@ export type UsuarioCountAggregateInputType = {
   email?: true
   senha?: true
   perfil?: true
+  deveTrocarSenha?: true
   criadoEm?: true
   atualizadoEm?: true
   _all?: true
@@ -197,6 +203,7 @@ export type UsuarioGroupByOutputType = {
   email: string
   senha: string
   perfil: $Enums.Perfil
+  deveTrocarSenha: boolean
   criadoEm: Date
   atualizadoEm: Date
   _count: UsuarioCountAggregateOutputType | null
@@ -230,6 +237,7 @@ export type UsuarioWhereInput = {
   email?: Prisma.StringFilter<"Usuario"> | string
   senha?: Prisma.StringFilter<"Usuario"> | string
   perfil?: Prisma.EnumPerfilFilter<"Usuario"> | $Enums.Perfil
+  deveTrocarSenha?: Prisma.BoolFilter<"Usuario"> | boolean
   criadoEm?: Prisma.DateTimeFilter<"Usuario"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"Usuario"> | Date | string
 }
@@ -240,6 +248,7 @@ export type UsuarioOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
   perfil?: Prisma.SortOrder
+  deveTrocarSenha?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
 }
@@ -253,6 +262,7 @@ export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
   nome?: Prisma.StringFilter<"Usuario"> | string
   senha?: Prisma.StringFilter<"Usuario"> | string
   perfil?: Prisma.EnumPerfilFilter<"Usuario"> | $Enums.Perfil
+  deveTrocarSenha?: Prisma.BoolFilter<"Usuario"> | boolean
   criadoEm?: Prisma.DateTimeFilter<"Usuario"> | Date | string
   atualizadoEm?: Prisma.DateTimeFilter<"Usuario"> | Date | string
 }, "id" | "email">
@@ -263,6 +273,7 @@ export type UsuarioOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
   perfil?: Prisma.SortOrder
+  deveTrocarSenha?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
   _count?: Prisma.UsuarioCountOrderByAggregateInput
@@ -281,6 +292,7 @@ export type UsuarioScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
   senha?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
   perfil?: Prisma.EnumPerfilWithAggregatesFilter<"Usuario"> | $Enums.Perfil
+  deveTrocarSenha?: Prisma.BoolWithAggregatesFilter<"Usuario"> | boolean
   criadoEm?: Prisma.DateTimeWithAggregatesFilter<"Usuario"> | Date | string
   atualizadoEm?: Prisma.DateTimeWithAggregatesFilter<"Usuario"> | Date | string
 }
@@ -290,6 +302,7 @@ export type UsuarioCreateInput = {
   email: string
   senha: string
   perfil?: $Enums.Perfil
+  deveTrocarSenha?: boolean
   criadoEm?: Date | string
   atualizadoEm?: Date | string
 }
@@ -300,6 +313,7 @@ export type UsuarioUncheckedCreateInput = {
   email: string
   senha: string
   perfil?: $Enums.Perfil
+  deveTrocarSenha?: boolean
   criadoEm?: Date | string
   atualizadoEm?: Date | string
 }
@@ -309,6 +323,7 @@ export type UsuarioUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
   perfil?: Prisma.EnumPerfilFieldUpdateOperationsInput | $Enums.Perfil
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -319,6 +334,7 @@ export type UsuarioUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
   perfil?: Prisma.EnumPerfilFieldUpdateOperationsInput | $Enums.Perfil
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -329,6 +345,7 @@ export type UsuarioCreateManyInput = {
   email: string
   senha: string
   perfil?: $Enums.Perfil
+  deveTrocarSenha?: boolean
   criadoEm?: Date | string
   atualizadoEm?: Date | string
 }
@@ -338,6 +355,7 @@ export type UsuarioUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
   perfil?: Prisma.EnumPerfilFieldUpdateOperationsInput | $Enums.Perfil
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -348,6 +366,7 @@ export type UsuarioUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   senha?: Prisma.StringFieldUpdateOperationsInput | string
   perfil?: Prisma.EnumPerfilFieldUpdateOperationsInput | $Enums.Perfil
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -358,6 +377,7 @@ export type UsuarioCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
   perfil?: Prisma.SortOrder
+  deveTrocarSenha?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
 }
@@ -372,6 +392,7 @@ export type UsuarioMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
   perfil?: Prisma.SortOrder
+  deveTrocarSenha?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
 }
@@ -382,6 +403,7 @@ export type UsuarioMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   senha?: Prisma.SortOrder
   perfil?: Prisma.SortOrder
+  deveTrocarSenha?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
   atualizadoEm?: Prisma.SortOrder
 }
@@ -396,6 +418,10 @@ export type StringFieldUpdateOperationsInput = {
 
 export type EnumPerfilFieldUpdateOperationsInput = {
   set?: $Enums.Perfil
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -418,6 +444,7 @@ export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   email?: boolean
   senha?: boolean
   perfil?: boolean
+  deveTrocarSenha?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
 }, ExtArgs["result"]["usuario"]>
@@ -428,6 +455,7 @@ export type UsuarioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   email?: boolean
   senha?: boolean
   perfil?: boolean
+  deveTrocarSenha?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
 }, ExtArgs["result"]["usuario"]>
@@ -438,6 +466,7 @@ export type UsuarioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   email?: boolean
   senha?: boolean
   perfil?: boolean
+  deveTrocarSenha?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
 }, ExtArgs["result"]["usuario"]>
@@ -448,11 +477,12 @@ export type UsuarioSelectScalar = {
   email?: boolean
   senha?: boolean
   perfil?: boolean
+  deveTrocarSenha?: boolean
   criadoEm?: boolean
   atualizadoEm?: boolean
 }
 
-export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "email" | "senha" | "perfil" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["usuario"]>
+export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "email" | "senha" | "perfil" | "deveTrocarSenha" | "criadoEm" | "atualizadoEm", ExtArgs["result"]["usuario"]>
 
 export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Usuario"
@@ -463,6 +493,7 @@ export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     email: string
     senha: string
     perfil: $Enums.Perfil
+    deveTrocarSenha: boolean
     criadoEm: Date
     atualizadoEm: Date
   }, ExtArgs["result"]["usuario"]>
@@ -893,6 +924,7 @@ export interface UsuarioFieldRefs {
   readonly email: Prisma.FieldRef<"Usuario", 'String'>
   readonly senha: Prisma.FieldRef<"Usuario", 'String'>
   readonly perfil: Prisma.FieldRef<"Usuario", 'Perfil'>
+  readonly deveTrocarSenha: Prisma.FieldRef<"Usuario", 'Boolean'>
   readonly criadoEm: Prisma.FieldRef<"Usuario", 'DateTime'>
   readonly atualizadoEm: Prisma.FieldRef<"Usuario", 'DateTime'>
 }

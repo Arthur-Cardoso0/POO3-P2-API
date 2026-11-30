@@ -23,7 +23,8 @@
     "postinstall": "prisma skills sync || exit 0",
     "db:seed": "prisma db seed",
     "db:migrate": "prisma migrate dev",
-    "admin:criar": "tsx prisma/criar-admin.ts"
+    "admin:criar": "tsx prisma/criar-admin.ts",
+    "produtos:importar": "tsx prisma/importar-produtos.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

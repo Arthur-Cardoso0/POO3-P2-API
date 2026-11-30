@@ -30,6 +30,8 @@ model Usuario {
   email        String   @unique
   senha        String
   perfil       Perfil   @default(OPERADOR)
+  // Senha provisória (criada/redefinida por um administrador): o usuário deve trocá-la no 1º acesso
+  deveTrocarSenha Boolean @default(false)
   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
 }

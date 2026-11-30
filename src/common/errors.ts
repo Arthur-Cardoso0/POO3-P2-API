@@ -52,3 +52,11 @@ export class ForbiddenError extends DomainError {
     super(message);
   }
 }
+
+export class TrocaDeSenhaObrigatoriaError extends DomainError {
+  readonly status = 403;
+  readonly code = 'TROCA_DE_SENHA_OBRIGATORIA';
+  constructor() {
+    super('Troque a senha provisória para continuar.');
+  }
+}

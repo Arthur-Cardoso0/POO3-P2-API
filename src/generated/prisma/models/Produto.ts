@@ -552,10 +552,6 @@ export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type ProdutoCreateNestedOneWithoutItensInput = {
   create?: Prisma.XOR<Prisma.ProdutoCreateWithoutItensInput, Prisma.ProdutoUncheckedCreateWithoutItensInput>
   connectOrCreate?: Prisma.ProdutoCreateOrConnectWithoutItensInput

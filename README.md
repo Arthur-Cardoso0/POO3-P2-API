@@ -37,7 +37,7 @@ Os serviços dependem de **classes abstratas** de repositório (injeção por co
 | `POST /pedidos`, `POST /mensagens` | público (com consentimento) |
 | `GET /admin/produtos`, `POST/PATCH /produtos`, `POST /categorias` | logado |
 | `GET /pedidos?status&retirada`, `GET /pedidos/:id`, `PATCH /pedidos/:id/status`, `GET /mensagens`, `PATCH /mensagens/:id/lida` | logado |
-| `DELETE /produtos/:id` (desativa), `GET/POST /usuarios`, `GET /relatorios/*` (inclui `separacao?dia=QUARTA|SABADO`) | só ADMIN |
+| `DELETE /produtos/:id` (desativa), `/usuarios` (listar, criar, editar, redefinir senha, remover), `GET /relatorios/*` (inclui `separacao?dia=QUARTA|SABADO`) | só ADMIN |
 
 Fluxo de status do pedido: `PENDENTE → CONFIRMADO → ENTREGUE`; cancelar é possível a partir de `PENDENTE` ou `CONFIRMADO`.
 
@@ -56,3 +56,28 @@ No PowerShell: `$env:ADMIN_NOME="Nome"; $env:ADMIN_EMAIL="..."; $env:ADMIN_SENHA
 O parceiro vende produtos naturais de fazenda na feira, às **quartas e sábados**. Todo pedido tem o campo `retirada`
 (`QUARTA` ou `SABADO`) e o relatório `GET /relatorios/separacao?dia=...` soma, por produto, o que precisa ser levado
 à feira naquele dia (pedidos pendentes e confirmados).
+
+## Senhas e usuários
+
+- Quem é cadastrado (ou tem a senha redefinida) por um administrador recebe uma **senha provisória**: no primeiro acesso a API só libera
+  `GET /auth/me` e `PATCH /auth/senha` (erro `403 TROCA_DE_SENHA_OBRIGATORIA` nas demais rotas) até a senha ser trocada.
+- `PATCH /auth/senha` `{ senhaAtual, novaSenha }` troca a própria senha e devolve um novo token.
+- `/usuarios` (só ADMIN): `POST` cria, `PATCH /:id` altera nome e perfil, `POST /:id/redefinir-senha` gera nova senha provisória, `DELETE /:id` remove.
+- Regras: ninguém remove ou altera o próprio perfil, e o sistema sempre mantém ao menos um administrador.
+- O comando `npm run admin:criar` também cria a senha como provisória.
+
+## Importar produtos da planilha
+
+O feirante preenche a planilha `produtos_raizes_do_cerrado.xlsx` (preço, estoque e "Vende?"). Depois:
+
+1. Na aba **Produtos**: Arquivo → Salvar como → **CSV UTF-8** (ou "CSV separado por vírgulas").
+2. Confira antes, sem gravar nada: `npm run produtos:importar -- produtos.csv --simular --pular-incompletos`
+3. Importe: `npm run produtos:importar -- produtos.csv --pular-incompletos`
+
+Regras:
+- O produto é identificado pelo **nome** (sem diferenciar maiúsculas): se existe, atualiza preço, estoque e categoria; se não, cria.
+- `Vende? = Não` **desativa** o produto (some da vitrine; pedidos antigos continuam).
+- Categorias novas são criadas automaticamente.
+- Tudo ou nada: se houver qualquer erro (preço ou estoque inválido, etc.), nada é gravado e o comando lista as linhas com problema (o nº é o mesmo da linha na planilha).
+- `--pular-incompletos` ignora as linhas sem preço **e** sem estoque (produtos que o feirante ainda não preencheu). Sem essa opção, elas viram erro.
+- Funciona em produção: use o `DATABASE_URL` do banco publicado. Pode ser repetido a cada semana para atualizar preços e estoque.

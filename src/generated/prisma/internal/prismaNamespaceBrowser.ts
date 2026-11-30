@@ -81,6 +81,7 @@ export const UsuarioScalarFieldEnum = {
   email: 'email',
   senha: 'senha',
   perfil: 'perfil',
+  deveTrocarSenha: 'deveTrocarSenha',
   criadoEm: 'criadoEm',
   atualizadoEm: 'atualizadoEm'
 } as const

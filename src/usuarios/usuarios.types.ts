@@ -5,6 +5,7 @@ export interface Usuario {
   nome: string;
   email: string;
   perfil: Perfil;
+  deveTrocarSenha: boolean;
   criadoEm: Date;
 }
 
@@ -18,4 +19,10 @@ export interface NovoUsuario {
   email: string;
   senhaHash: string;
   perfil: Perfil;
+  deveTrocarSenha: boolean;
+}
+
+export interface AtualizacaoUsuario {
+  nome?: string;
+  perfil?: Perfil;
 }

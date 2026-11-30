@@ -14,7 +14,7 @@ export class TokenService {
   }
 
   gerar(usuario: UsuarioAutenticado): string {
-    return jwt.sign({ perfil: usuario.perfil }, this.segredo, {
+    return jwt.sign({ perfil: usuario.perfil, tsn: usuario.trocarSenha }, this.segredo, {
       subject: String(usuario.id),
       expiresIn: '8h',
     });
@@ -23,7 +23,11 @@ export class TokenService {
   verificar(token: string): UsuarioAutenticado {
     try {
       const payload = jwt.verify(token, this.segredo) as jwt.JwtPayload;
-      return { id: Number(payload.sub), perfil: payload.perfil as Perfil };
+      return {
+        id: Number(payload.sub),
+        perfil: payload.perfil as Perfil,
+        trocarSenha: payload.tsn === true,
+      };
     } catch {
       throw new UnauthorizedError('Token inválido ou expirado.');
     }
