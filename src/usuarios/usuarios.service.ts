@@ -2,7 +2,10 @@ import { Injectable } from '@nestjs/common';
 import { hashSenha } from '../auth/password.hasher.js';
 import { BusinessRuleError, ConflictError } from '../common/errors.js';
 import { UsuarioRepository } from './usuarios.repository.js';
-import type { AtualizarUsuarioDto, CriarUsuarioDto } from './usuarios.schemas.js';
+import type {
+  AtualizarUsuarioDto,
+  CriarUsuarioDto,
+} from './usuarios.schemas.js';
 
 @Injectable()
 export class UsuariosService {
@@ -34,7 +37,9 @@ export class UsuariosService {
     const usuario = await this.repo.obter(id);
     if (dto.perfil && dto.perfil !== usuario.perfil) {
       if (id === executorId) {
-        throw new BusinessRuleError('Você não pode alterar o seu próprio perfil.');
+        throw new BusinessRuleError(
+          'Você não pode alterar o seu próprio perfil.',
+        );
       }
       await this.garantirOutroAdministrador(usuario.perfil);
     }
@@ -49,7 +54,9 @@ export class UsuariosService {
 
   async remover(id: number, executorId: number) {
     if (id === executorId) {
-      throw new BusinessRuleError('Você não pode remover o seu próprio usuário.');
+      throw new BusinessRuleError(
+        'Você não pode remover o seu próprio usuário.',
+      );
     }
     const usuario = await this.repo.obter(id);
     await this.garantirOutroAdministrador(usuario.perfil);
@@ -58,8 +65,13 @@ export class UsuariosService {
 
   /** Regra: o sistema nunca pode ficar sem administrador. */
   private async garantirOutroAdministrador(perfilAtual: string) {
-    if (perfilAtual === 'ADMIN' && (await this.repo.contarPorPerfil('ADMIN')) <= 1) {
-      throw new BusinessRuleError('É necessário manter ao menos um administrador.');
+    if (
+      perfilAtual === 'ADMIN' &&
+      (await this.repo.contarPorPerfil('ADMIN')) <= 1
+    ) {
+      throw new BusinessRuleError(
+        'É necessário manter ao menos um administrador.',
+      );
     }
   }
 }

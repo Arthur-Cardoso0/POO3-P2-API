@@ -1,9 +1,23 @@
 import {
-  Body, Controller, Get, Injectable, Module, Param, ParseIntPipe, Patch, Post, Query,
+  Body,
+  Controller,
+  Get,
+  Injectable,
+  Module,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  Query,
 } from '@nestjs/common';
 import { z } from 'zod';
 import { Public } from '../auth/auth.decorators.js';
-import { paginacaoSchema, paginar, type PaginatedResponse, type Paginacao } from '../common/pagination.js';
+import {
+  paginacaoSchema,
+  paginar,
+  type PaginatedResponse,
+  type Paginacao,
+} from '../common/pagination.js';
 import { RepositorioBase, type IListavel } from '../common/repository.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
@@ -73,7 +87,11 @@ export class MensagensService {
 
   enviar(dto: CriarMensagemDto) {
     // Só o necessário é guardado (LGPD): o "consentimento" valida o aceite, mas não é persistido.
-    return this.repo.criar({ nome: dto.nome, email: dto.email, texto: dto.texto });
+    return this.repo.criar({
+      nome: dto.nome,
+      email: dto.email,
+      texto: dto.texto,
+    });
   }
   listar(filtro: Paginacao) {
     return this.repo.listar(filtro);
@@ -107,6 +125,9 @@ export class MensagensController {
 
 @Module({
   controllers: [MensagensController],
-  providers: [MensagensService, { provide: MensagemRepository, useClass: PrismaMensagemRepository }],
+  providers: [
+    MensagensService,
+    { provide: MensagemRepository, useClass: PrismaMensagemRepository },
+  ],
 })
 export class MensagensModule {}

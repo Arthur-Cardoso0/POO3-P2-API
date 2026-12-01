@@ -23,6 +23,10 @@ export async function verificarSenha(
   const [algoritmo, saltHex, hashHex] = armazenado.split('$');
   if (algoritmo !== 'scrypt' || !saltHex || !hashHex) return false;
   const esperado = Buffer.from(hashHex, 'hex');
-  const calculado = await scryptAsync(senha, Buffer.from(saltHex, 'hex'), esperado.length);
+  const calculado = await scryptAsync(
+    senha,
+    Buffer.from(saltHex, 'hex'),
+    esperado.length,
+  );
   return timingSafeEqual(esperado, calculado);
 }

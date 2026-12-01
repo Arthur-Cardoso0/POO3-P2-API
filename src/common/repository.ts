@@ -16,7 +16,10 @@ export interface IListavel<T, TFiltro> {
  * Classe abstrata base: concentra a regra comum "buscar ou lançar NotFoundError".
  * As subclasses (Prisma ou fakes de teste) só implementam o acesso a dados.
  */
-export abstract class RepositorioBase<T, TCriar> implements IRepository<T, TCriar> {
+export abstract class RepositorioBase<T, TCriar> implements IRepository<
+  T,
+  TCriar
+> {
   protected abstract readonly entidade: string;
 
   abstract buscarPorId(id: number): Promise<T | null>;

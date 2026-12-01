@@ -27,8 +27,15 @@ class FakePedidoRepository extends PedidoRepository {
   }
   pedido(id: number, status: StatusPedido): Pedido {
     return {
-      id, status, clienteNome: 'Ana', clienteContato: 'ana@teste.com',
-      observacao: null, retirada: 'SABADO', total: 0, itens: [], criadoEm: new Date(),
+      id,
+      status,
+      clienteNome: 'Ana',
+      clienteContato: 'ana@teste.com',
+      observacao: null,
+      retirada: 'SABADO',
+      total: 0,
+      itens: [],
+      criadoEm: new Date(),
     };
   }
 }
@@ -79,10 +86,14 @@ describe('PedidosService', () => {
     ['CANCELADO', 'CONFIRMADO'],
   ])('bloqueia a transição %s -> %s', async (de, para) => {
     repo.pedidos.set(1, repo.pedido(1, de));
-    await expect(service.atualizarStatus(1, para)).rejects.toBeInstanceOf(BusinessRuleError);
+    await expect(service.atualizarStatus(1, para)).rejects.toBeInstanceOf(
+      BusinessRuleError,
+    );
   });
 
   it('lança NotFoundError para pedido inexistente', async () => {
-    await expect(service.atualizarStatus(99, 'CONFIRMADO')).rejects.toBeInstanceOf(NotFoundError);
+    await expect(
+      service.atualizarStatus(99, 'CONFIRMADO'),
+    ).rejects.toBeInstanceOf(NotFoundError);
   });
 });

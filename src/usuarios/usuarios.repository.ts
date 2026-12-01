@@ -10,13 +10,20 @@ import type {
 } from './usuarios.types.js';
 
 /** Abstração usada pelos serviços (e substituída por um fake nos testes). */
-export abstract class UsuarioRepository extends RepositorioBase<Usuario, NovoUsuario> {
+export abstract class UsuarioRepository extends RepositorioBase<
+  Usuario,
+  NovoUsuario
+> {
   protected readonly entidade = 'Usuário';
   abstract buscarPorEmail(email: string): Promise<UsuarioComSenha | null>;
   abstract buscarComSenhaPorId(id: number): Promise<UsuarioComSenha | null>;
   abstract listar(): Promise<Usuario[]>;
   abstract atualizar(id: number, dados: AtualizacaoUsuario): Promise<Usuario>;
-  abstract atualizarSenha(id: number, senhaHash: string, deveTrocarSenha: boolean): Promise<void>;
+  abstract atualizarSenha(
+    id: number,
+    senhaHash: string,
+    deveTrocarSenha: boolean,
+  ): Promise<void>;
   abstract remover(id: number): Promise<void>;
   abstract contarPorPerfil(perfil: Perfil): Promise<number>;
 }
@@ -37,7 +44,10 @@ export class PrismaUsuarioRepository extends UsuarioRepository {
   }
 
   buscarPorId(id: number) {
-    return this.prisma.usuario.findUnique({ where: { id }, select: selecaoPublica });
+    return this.prisma.usuario.findUnique({
+      where: { id },
+      select: selecaoPublica,
+    });
   }
 
   buscarPorEmail(email: string) {
@@ -62,14 +72,25 @@ export class PrismaUsuarioRepository extends UsuarioRepository {
   }
 
   listar() {
-    return this.prisma.usuario.findMany({ select: selecaoPublica, orderBy: { nome: 'asc' } });
+    return this.prisma.usuario.findMany({
+      select: selecaoPublica,
+      orderBy: { nome: 'asc' },
+    });
   }
 
   atualizar(id: number, dados: AtualizacaoUsuario) {
-    return this.prisma.usuario.update({ where: { id }, data: dados, select: selecaoPublica });
+    return this.prisma.usuario.update({
+      where: { id },
+      data: dados,
+      select: selecaoPublica,
+    });
   }
 
-  async atualizarSenha(id: number, senhaHash: string, deveTrocarSenha: boolean) {
+  async atualizarSenha(
+    id: number,
+    senhaHash: string,
+    deveTrocarSenha: boolean,
+  ) {
     await this.prisma.usuario.update({
       where: { id },
       data: { senha: senhaHash, deveTrocarSenha },

@@ -14,7 +14,10 @@ export type CriarProdutoDto = z.infer<typeof criarProdutoSchema>;
 export const atualizarProdutoSchema = criarProdutoSchema
   .partial()
   .extend({ ativo: z.boolean().optional() })
-  .refine((d) => Object.keys(d).length > 0, 'Informe ao menos um campo para atualizar');
+  .refine(
+    (d) => Object.keys(d).length > 0,
+    'Informe ao menos um campo para atualizar',
+  );
 export type AtualizarProdutoDto = z.infer<typeof atualizarProdutoSchema>;
 
 export const filtroProdutosSchema = paginacaoSchema.extend({

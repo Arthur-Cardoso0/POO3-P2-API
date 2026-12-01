@@ -8,16 +8,22 @@ export class TokenService {
   private get segredo(): string {
     const segredo = process.env.JWT_SECRET;
     if (!segredo || segredo.length < 16) {
-      throw new Error('Defina JWT_SECRET (mín. 16 caracteres) nas variáveis de ambiente.');
+      throw new Error(
+        'Defina JWT_SECRET (mín. 16 caracteres) nas variáveis de ambiente.',
+      );
     }
     return segredo;
   }
 
   gerar(usuario: UsuarioAutenticado): string {
-    return jwt.sign({ perfil: usuario.perfil, tsn: usuario.trocarSenha }, this.segredo, {
-      subject: String(usuario.id),
-      expiresIn: '8h',
-    });
+    return jwt.sign(
+      { perfil: usuario.perfil, tsn: usuario.trocarSenha },
+      this.segredo,
+      {
+        subject: String(usuario.id),
+        expiresIn: '8h',
+      },
+    );
   }
 
   verificar(token: string): UsuarioAutenticado {

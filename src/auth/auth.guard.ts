@@ -6,7 +6,11 @@ import {
   TrocaDeSenhaObrigatoriaError,
   UnauthorizedError,
 } from '../common/errors.js';
-import { IS_PUBLIC_KEY, PERMITIR_SENHA_PROVISORIA_KEY, ROLES_KEY } from './auth.decorators.js';
+import {
+  IS_PUBLIC_KEY,
+  PERMITIR_SENHA_PROVISORIA_KEY,
+  ROLES_KEY,
+} from './auth.decorators.js';
 import type { Perfil, UsuarioAutenticado } from './auth.types.js';
 import { TokenService } from './token.service.js';
 
@@ -36,7 +40,10 @@ export class AuthGuard implements CanActivate {
     // Senha provisória: só as rotas marcadas com @PermitirComSenhaProvisoria() ficam liberadas.
     if (
       usuario.trocarSenha &&
-      !this.reflector.getAllAndOverride<boolean>(PERMITIR_SENHA_PROVISORIA_KEY, alvos)
+      !this.reflector.getAllAndOverride<boolean>(
+        PERMITIR_SENHA_PROVISORIA_KEY,
+        alvos,
+      )
     ) {
       throw new TrocaDeSenhaObrigatoriaError();
     }

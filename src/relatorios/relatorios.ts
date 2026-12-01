@@ -83,7 +83,9 @@ export class PrismaRelatorioRepository extends RelatorioRepository {
   async separacao(dia: DiaFeira) {
     const grupos = await this.prisma.itemPedido.groupBy({
       by: ['produtoId'],
-      where: { pedido: { retirada: dia, status: { in: ['PENDENTE', 'CONFIRMADO'] } } },
+      where: {
+        pedido: { retirada: dia, status: { in: ['PENDENTE', 'CONFIRMADO'] } },
+      },
       _sum: { quantidade: true },
       _count: { _all: true },
       orderBy: { _sum: { quantidade: 'desc' } },
@@ -111,7 +113,9 @@ export class PrismaRelatorioRepository extends RelatorioRepository {
 }
 
 const separacaoSchema = z.object({ dia: z.enum(DIAS_FEIRA) });
-const estoqueSchema = z.object({ limite: z.coerce.number().int().min(0).default(5) });
+const estoqueSchema = z.object({
+  limite: z.coerce.number().int().min(0).default(5),
+});
 
 @Controller('relatorios')
 @Roles('ADMIN')
@@ -130,18 +134,24 @@ export class RelatoriosController {
 
   /** Lista de separação: o que levar à feira em cada dia (pedidos pendentes e confirmados). */
   @Get('separacao')
-  separacao(@Query({ schema: separacaoSchema }) q: z.infer<typeof separacaoSchema>) {
+  separacao(
+    @Query({ schema: separacaoSchema }) q: z.infer<typeof separacaoSchema>,
+  ) {
     return this.repo.separacao(q.dia);
   }
 
   @Get('estoque-baixo')
-  estoqueBaixo(@Query({ schema: estoqueSchema }) q: z.infer<typeof estoqueSchema>) {
+  estoqueBaixo(
+    @Query({ schema: estoqueSchema }) q: z.infer<typeof estoqueSchema>,
+  ) {
     return this.repo.estoqueBaixo(q.limite);
   }
 }
 
 @Module({
   controllers: [RelatoriosController],
-  providers: [{ provide: RelatorioRepository, useClass: PrismaRelatorioRepository }],
+  providers: [
+    { provide: RelatorioRepository, useClass: PrismaRelatorioRepository },
+  ],
 })
 export class RelatoriosModule {}

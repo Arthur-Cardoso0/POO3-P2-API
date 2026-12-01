@@ -19,8 +19,12 @@ export abstract class ProdutoRepository
   abstract atualizar(id: number, dados: AtualizacaoProduto): Promise<Produto>;
 }
 
-const incluirCategoria = { categoria: { select: { id: true, nome: true } } } as const;
-type LinhaProduto = Prisma.ProdutoGetPayload<{ include: typeof incluirCategoria }>;
+const incluirCategoria = {
+  categoria: { select: { id: true, nome: true } },
+} as const;
+type LinhaProduto = Prisma.ProdutoGetPayload<{
+  include: typeof incluirCategoria;
+}>;
 
 function paraProduto(l: LinhaProduto): Produto {
   return {
@@ -86,6 +90,11 @@ export class PrismaProdutoRepository extends ProdutoRepository {
       }),
       this.prisma.produto.count({ where }),
     ]);
-    return paginar(linhas.map(paraProduto), total, filtro.pagina, filtro.limite);
+    return paginar(
+      linhas.map(paraProduto),
+      total,
+      filtro.pagina,
+      filtro.limite,
+    );
   }
 }

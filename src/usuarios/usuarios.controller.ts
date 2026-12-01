@@ -1,12 +1,25 @@
 import {
-  Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Patch, Post, Req,
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  Req,
 } from '@nestjs/common';
 import { Roles } from '../auth/auth.decorators.js';
 import type { RequestAutenticada } from '../auth/auth.guard.js';
 import { UsuariosService } from './usuarios.service.js';
 import {
-  atualizarUsuarioSchema, criarUsuarioSchema, redefinirSenhaSchema,
-  type AtualizarUsuarioDto, type CriarUsuarioDto, type RedefinirSenhaDto,
+  atualizarUsuarioSchema,
+  criarUsuarioSchema,
+  redefinirSenhaSchema,
+  type AtualizarUsuarioDto,
+  type CriarUsuarioDto,
+  type RedefinirSenhaDto,
 } from './usuarios.schemas.js';
 
 @Controller('usuarios')
@@ -44,7 +57,10 @@ export class UsuariosController {
 
   @Delete(':id')
   @HttpCode(204)
-  remover(@Param('id', ParseIntPipe) id: number, @Req() req: RequestAutenticada) {
+  remover(
+    @Param('id', ParseIntPipe) id: number,
+    @Req() req: RequestAutenticada,
+  ) {
     return this.usuarios.remover(id, req.usuario!.id);
   }
 }
