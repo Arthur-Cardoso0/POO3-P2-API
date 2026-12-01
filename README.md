@@ -12,6 +12,8 @@ npx prisma migrate dev      # aplica as migrations
 npm run db:seed             # dados fictícios p/ DESENVOLVIMENTO (exige SEED_PASSWORD no .env)
 npm run start:dev           # http://localhost:3333
 npm test                    # testes (Vitest)
+npm run lint                # ESLint
+npm run format:check        # Prettier
 ```
 
 ## Arquitetura (camadas)
@@ -81,6 +83,28 @@ Regras:
 - Tudo ou nada: se houver qualquer erro (preço ou estoque inválido, etc.), nada é gravado e o comando lista as linhas com problema (o nº é o mesmo da linha na planilha).
 - `--pular-incompletos` ignora as linhas sem preço **e** sem estoque (produtos que o feirante ainda não preencheu). Sem essa opção, elas viram erro.
 - Funciona em produção: use o `DATABASE_URL` do banco publicado. Pode ser repetido a cada semana para atualizar preços e estoque.
+
+## Backup do banco
+
+Rotina de backup com `pg_dump`, pronta para o plano de manutenção do parceiro:
+
+```bash
+npm run backup
+```
+
+- Gera `backups/raizes-AAAA-MM-DD_HH-mm.dump` (formato custom, compactado) e confere o arquivo com `pg_restore --list`.
+- Mantém os últimos 14 backups (`BACKUP_MANTER`); os mais antigos são apagados.
+- Usa a `DATABASE_URL` do `.env` (no Neon, troca automaticamente o host `-pooler` pelo host direto, que o `pg_dump` exige).
+- Precisa das ferramentas de cliente do PostgreSQL (`pg_dump`/`pg_restore`). No Windows, instale pelo instalador oficial marcando "Command Line Tools".
+- A pasta `backups/` fica fora do Git: os arquivos têm dados pessoais (LGPD). Guarde-os em local seguro.
+
+**Periodicidade sugerida:** semanal e sempre antes de importar planilhas ou atualizar o sistema. Além disso, o Neon permite restaurar o banco a um ponto anterior pelo painel (a janela de histórico depende do plano).
+
+**Restaurar** (em um banco vazio ou de teste):
+
+```bash
+pg_restore --no-owner --clean --if-exists -d "<URL do banco>" backups/raizes-AAAA-MM-DD_HH-mm.dump
+```
 
 ## Diagramas
 
