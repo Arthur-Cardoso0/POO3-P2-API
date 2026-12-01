@@ -93,6 +93,11 @@ async function main() {
         }
       }
       if (simular) throw new Simulacao();
+    }, {
+      // Bancos na nuvem (ex.: Neon) têm latência por consulta: a importação do catálogo todo
+      // passa dos 5 s padrão do Prisma. Tudo continua sendo uma única transação (tudo ou nada).
+      maxWait: 30_000,
+      timeout: 180_000,
     });
   } catch (erro) {
     if (!(erro instanceof Simulacao)) throw erro;
