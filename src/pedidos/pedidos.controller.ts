@@ -1,9 +1,22 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  Query,
+} from '@nestjs/common';
 import { Public } from '../auth/auth.decorators.js';
 import { PedidosService } from './pedidos.service.js';
 import {
-  atualizarStatusSchema, criarPedidoSchema, filtroPedidosSchema,
-  type AtualizarStatusDto, type CriarPedidoDto, type FiltroPedidosDto,
+  atualizarStatusSchema,
+  criarPedidoSchema,
+  filtroPedidosSchema,
+  type AtualizarStatusDto,
+  type CriarPedidoDto,
+  type FiltroPedidosDto,
 } from './pedidos.schemas.js';
 
 @Controller('pedidos')

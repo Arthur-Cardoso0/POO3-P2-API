@@ -24,7 +24,9 @@ if (senha.length < 10) {
 const prisma = new PrismaClient({
   adapter: new PrismaPg({
     connectionString: process.env.DATABASE_URL,
-    ...(process.env.DB_POOL_MAX ? { max: Number(process.env.DB_POOL_MAX) } : {}),
+    ...(process.env.DB_POOL_MAX
+      ? { max: Number(process.env.DB_POOL_MAX) }
+      : {}),
   }),
 });
 
@@ -32,11 +34,24 @@ async function main() {
   const hash = await hashSenha(senha!);
   const usuario = await prisma.usuario.upsert({
     where: { email: email! },
-    update: { senha: hash, perfil: 'ADMIN', nome: nome!, deveTrocarSenha: true },
-    create: { nome: nome!, email: email!, senha: hash, perfil: 'ADMIN', deveTrocarSenha: true },
+    update: {
+      senha: hash,
+      perfil: 'ADMIN',
+      nome: nome!,
+      deveTrocarSenha: true,
+    },
+    create: {
+      nome: nome!,
+      email: email!,
+      senha: hash,
+      perfil: 'ADMIN',
+      deveTrocarSenha: true,
+    },
     select: { id: true, email: true, perfil: true },
   });
-  console.log(`Administrador pronto: ${usuario.email} (id ${usuario.id}). A senha é provisória: será pedida a troca no primeiro acesso.`);
+  console.log(
+    `Administrador pronto: ${usuario.email} (id ${usuario.id}). A senha é provisória: será pedida a troca no primeiro acesso.`,
+  );
 }
 
 main().finally(() => prisma.$disconnect());

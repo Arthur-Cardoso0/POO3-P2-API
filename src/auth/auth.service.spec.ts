@@ -15,28 +15,42 @@ describe('AuthService', () => {
     tokens = new TokenService();
     auth = new AuthService(repo, tokens);
     repo.semear({
-      email: 'ana@x.com', perfil: 'OPERADOR', senha: await hashSenha('senha-atual-1'), deveTrocarSenha: true,
+      email: 'ana@x.com',
+      perfil: 'OPERADOR',
+      senha: await hashSenha('senha-atual-1'),
+      deveTrocarSenha: true,
     });
   });
 
   it('login ok devolve token com a marca de senha provisória', async () => {
     const r = await auth.login('ana@x.com', 'senha-atual-1');
-    expect(tokens.verificar(r.token)).toMatchObject({ perfil: 'OPERADOR', trocarSenha: true });
+    expect(tokens.verificar(r.token)).toMatchObject({
+      perfil: 'OPERADOR',
+      trocarSenha: true,
+    });
     expect(r.usuario).not.toHaveProperty('senha');
     expect(r.usuario.deveTrocarSenha).toBe(true);
   });
 
   it('login com senha errada ou e-mail inexistente dá a mesma mensagem', async () => {
-    await expect(auth.login('ana@x.com', 'errada')).rejects.toThrow('E-mail ou senha incorretos.');
-    await expect(auth.login('nao@x.com', 'qualquer')).rejects.toBeInstanceOf(UnauthorizedError);
+    await expect(auth.login('ana@x.com', 'errada')).rejects.toThrow(
+      'E-mail ou senha incorretos.',
+    );
+    await expect(auth.login('nao@x.com', 'qualquer')).rejects.toBeInstanceOf(
+      UnauthorizedError,
+    );
   });
 
   it('trocar senha: exige a senha atual correta', async () => {
-    await expect(auth.trocarSenha(1, 'errada', 'nova-senha-123')).rejects.toThrow('Senha atual incorreta.');
+    await expect(
+      auth.trocarSenha(1, 'errada', 'nova-senha-123'),
+    ).rejects.toThrow('Senha atual incorreta.');
   });
 
   it('trocar senha: a nova precisa ser diferente da atual', async () => {
-    await expect(auth.trocarSenha(1, 'senha-atual-1', 'senha-atual-1')).rejects.toBeInstanceOf(BusinessRuleError);
+    await expect(
+      auth.trocarSenha(1, 'senha-atual-1', 'senha-atual-1'),
+    ).rejects.toBeInstanceOf(BusinessRuleError);
   });
 
   it('trocar senha ok: grava novo hash, limpa a marca e devolve token novo', async () => {
@@ -47,6 +61,8 @@ describe('AuthService', () => {
     expect(guardado?.deveTrocarSenha).toBe(false);
     expect(await verificarSenha('nova-senha-123', guardado!.senha)).toBe(true);
     // a senha antiga deixa de funcionar
-    await expect(auth.login('ana@x.com', 'senha-atual-1')).rejects.toBeInstanceOf(UnauthorizedError);
+    await expect(
+      auth.login('ana@x.com', 'senha-atual-1'),
+    ).rejects.toBeInstanceOf(UnauthorizedError);
   });
 });

@@ -1,15 +1,26 @@
 import { z } from 'zod';
 import { paginacaoSchema } from '../common/pagination.js';
 
-export const STATUS = ['PENDENTE', 'CONFIRMADO', 'ENTREGUE', 'CANCELADO'] as const;
+export const STATUS = [
+  'PENDENTE',
+  'CONFIRMADO',
+  'ENTREGUE',
+  'CANCELADO',
+] as const;
 
 export const DIAS_FEIRA = ['QUARTA', 'SABADO'] as const;
 
 export const criarPedidoSchema = z.object({
   clienteNome: z.string().trim().min(2).max(100),
-  clienteContato: z.string().trim().min(5, 'Informe telefone ou e-mail').max(100),
+  clienteContato: z
+    .string()
+    .trim()
+    .min(5, 'Informe telefone ou e-mail')
+    .max(100),
   observacao: z.string().trim().max(300).optional(),
-  retirada: z.enum(DIAS_FEIRA, { error: 'Escolha o dia de retirada (quarta ou sábado)' }),
+  retirada: z.enum(DIAS_FEIRA, {
+    error: 'Escolha o dia de retirada (quarta ou sábado)',
+  }),
   itens: z
     .array(
       z.object({

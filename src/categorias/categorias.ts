@@ -1,4 +1,11 @@
-import { Body, Controller, Get, Injectable, Module, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  Injectable,
+  Module,
+  Post,
+} from '@nestjs/common';
 import { z } from 'zod';
 import { Public } from '../auth/auth.decorators.js';
 import { ConflictError } from '../common/errors.js';
@@ -15,7 +22,10 @@ export const criarCategoriaSchema = z.object({
 });
 export type CriarCategoriaDto = z.infer<typeof criarCategoriaSchema>;
 
-export abstract class CategoriaRepository extends RepositorioBase<Categoria, CriarCategoriaDto> {
+export abstract class CategoriaRepository extends RepositorioBase<
+  Categoria,
+  CriarCategoriaDto
+> {
   protected readonly entidade = 'Categoria';
   abstract buscarPorNome(nome: string): Promise<Categoria | null>;
   abstract listar(): Promise<Categoria[]>;

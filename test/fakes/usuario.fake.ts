@@ -12,7 +12,9 @@ export class FakeUsuarioRepository extends UsuarioRepository {
   usuarios = new Map<number, UsuarioComSenha>();
   private proximoId = 1;
 
-  semear(dados: Partial<UsuarioComSenha> & { email: string; perfil: Perfil }): UsuarioComSenha {
+  semear(
+    dados: Partial<UsuarioComSenha> & { email: string; perfil: Perfil },
+  ): UsuarioComSenha {
     const usuario: UsuarioComSenha = {
       id: this.proximoId++,
       nome: 'Fulano',
@@ -57,13 +59,22 @@ export class FakeUsuarioRepository extends UsuarioRepository {
     this.usuarios.set(id, u);
     return this.publico(u);
   }
-  async atualizarSenha(id: number, senhaHash: string, deveTrocarSenha: boolean) {
-    this.usuarios.set(id, { ...this.usuarios.get(id)!, senha: senhaHash, deveTrocarSenha });
+  async atualizarSenha(
+    id: number,
+    senhaHash: string,
+    deveTrocarSenha: boolean,
+  ) {
+    this.usuarios.set(id, {
+      ...this.usuarios.get(id)!,
+      senha: senhaHash,
+      deveTrocarSenha,
+    });
   }
   async remover(id: number) {
     this.usuarios.delete(id);
   }
   async contarPorPerfil(perfil: Perfil) {
-    return [...this.usuarios.values()].filter((u) => u.perfil === perfil).length;
+    return [...this.usuarios.values()].filter((u) => u.perfil === perfil)
+      .length;
   }
 }

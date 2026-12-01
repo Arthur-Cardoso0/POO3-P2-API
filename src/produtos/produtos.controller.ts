@@ -1,11 +1,24 @@
 import {
-  Body, Controller, Delete, Get, HttpCode, Param, ParseIntPipe, Patch, Post, Query,
+  Body,
+  Controller,
+  Delete,
+  Get,
+  HttpCode,
+  Param,
+  ParseIntPipe,
+  Patch,
+  Post,
+  Query,
 } from '@nestjs/common';
 import { Public, Roles } from '../auth/auth.decorators.js';
 import { ProdutosService } from './produtos.service.js';
 import {
-  atualizarProdutoSchema, criarProdutoSchema, filtroProdutosSchema,
-  type AtualizarProdutoDto, type CriarProdutoDto, type FiltroProdutosDto,
+  atualizarProdutoSchema,
+  criarProdutoSchema,
+  filtroProdutosSchema,
+  type AtualizarProdutoDto,
+  type CriarProdutoDto,
+  type FiltroProdutosDto,
 } from './produtos.schemas.js';
 
 @Controller('produtos')

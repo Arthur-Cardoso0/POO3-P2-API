@@ -20,14 +20,20 @@ export class PedidosService {
     // Itens repetidos do mesmo produto viram um só (soma das quantidades).
     const porProduto = new Map<number, number>();
     for (const item of dto.itens) {
-      porProduto.set(item.produtoId, (porProduto.get(item.produtoId) ?? 0) + item.quantidade);
+      porProduto.set(
+        item.produtoId,
+        (porProduto.get(item.produtoId) ?? 0) + item.quantidade,
+      );
     }
     return this.pedidos.criar({
       clienteNome: dto.clienteNome,
       clienteContato: dto.clienteContato,
       observacao: dto.observacao,
       retirada: dto.retirada,
-      itens: [...porProduto].map(([produtoId, quantidade]) => ({ produtoId, quantidade })),
+      itens: [...porProduto].map(([produtoId, quantidade]) => ({
+        produtoId,
+        quantidade,
+      })),
     });
   }
 

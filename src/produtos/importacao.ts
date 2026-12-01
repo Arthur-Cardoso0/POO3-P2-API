@@ -28,7 +28,11 @@ export interface OpcoesLeitura {
 }
 
 const semAcento = (t: string) =>
-  t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+  t
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim()
+    .toLowerCase();
 
 /** Lê CSV (aspas, aspas duplicadas, CRLF, BOM). O separador (`;` ou `,`) é detectado no cabeçalho. */
 export function lerCsv(texto: string): string[][] {
@@ -36,8 +40,16 @@ export function lerCsv(texto: string): string[][] {
   const todas = limpo.split(/\r?\n/);
   // A planilha tem linhas de título antes do cabeçalho: o separador é detectado na linha do cabeçalho.
   const referencia =
-    todas.find((l) => /categoria/.test(semAcento(l)) && /produto/.test(semAcento(l))) ?? todas[0] ?? '';
-  const separador = (referencia.match(/;/g)?.length ?? 0) >= (referencia.match(/,/g)?.length ?? 0) ? ';' : ',';
+    todas.find(
+      (l) => /categoria/.test(semAcento(l)) && /produto/.test(semAcento(l)),
+    ) ??
+    todas[0] ??
+    '';
+  const separador =
+    (referencia.match(/;/g)?.length ?? 0) >=
+    (referencia.match(/,/g)?.length ?? 0)
+      ? ';'
+      : ',';
 
   const linhas: string[][] = [];
   let campo = '';
@@ -87,7 +99,14 @@ export function lerNumero(texto: string): number {
 
 const NAO = new Set(['nao', 'n', '0', 'false', 'desativado', 'inativo']);
 
-type Coluna = 'categoria' | 'produto' | 'descricao' | 'preco' | 'estoque' | 'vende' | 'foto';
+type Coluna =
+  | 'categoria'
+  | 'produto'
+  | 'descricao'
+  | 'preco'
+  | 'estoque'
+  | 'vende'
+  | 'foto';
 
 function identificarColuna(titulo: string): Coluna | null {
   const t = semAcento(titulo);
@@ -117,7 +136,9 @@ export function linhasParaProdutos(
     return colunas.has('categoria') && colunas.has('produto');
   });
   if (posCabecalho === -1) {
-    resultado.erros.push('Cabeçalho não encontrado: a planilha precisa ter as colunas "Categoria" e "Produto".');
+    resultado.erros.push(
+      'Cabeçalho não encontrado: a planilha precisa ter as colunas "Categoria" e "Produto".',
+    );
     return resultado;
   }
   const cabecalho = linhas[posCabecalho]!;
@@ -128,9 +149,16 @@ export function linhasParaProdutos(
     const coluna = identificarColuna(titulo);
     if (coluna && !indice.has(coluna)) indice.set(coluna, i);
   });
-  for (const obrigatoria of ['categoria', 'produto', 'preco', 'estoque'] as const) {
+  for (const obrigatoria of [
+    'categoria',
+    'produto',
+    'preco',
+    'estoque',
+  ] as const) {
     if (!indice.has(obrigatoria)) {
-      resultado.erros.push(`Coluna obrigatória não encontrada no cabeçalho: "${obrigatoria}".`);
+      resultado.erros.push(
+        `Coluna obrigatória não encontrada no cabeçalho: "${obrigatoria}".`,
+      );
     }
   }
   if (resultado.erros.length > 0) return resultado;
@@ -141,9 +169,9 @@ export function linhasParaProdutos(
   dados.forEach((celulas, i) => {
     const linha = posCabecalho + i + 2; // mesmo número da linha na planilha (a contagem começa em 1)
     // Linha vazia: nada preenchido (a coluna "Vende?" vem com "Sim" de fábrica e "Situação" é calculada).
-    const preenchida = (['categoria', 'produto', 'descricao', 'preco', 'estoque', 'foto'] as const).some(
-      (coluna) => pegar(celulas, coluna) !== '',
-    );
+    const preenchida = (
+      ['categoria', 'produto', 'descricao', 'preco', 'estoque', 'foto'] as const
+    ).some((coluna) => pegar(celulas, coluna) !== '');
     if (!preenchida) return;
 
     const nome = pegar(celulas, 'produto');
@@ -161,26 +189,44 @@ export function linhasParaProdutos(
     const estoque = estoqueTexto === '' ? undefined : lerNumero(estoqueTexto);
 
     if (ativo) {
-      if (precoTexto === '' && estoqueTexto === '' && opcoes.pularIncompletos && problemas.length === 0) {
+      if (
+        precoTexto === '' &&
+        estoqueTexto === '' &&
+        opcoes.pularIncompletos &&
+        problemas.length === 0
+      ) {
         resultado.puladas.push({ linha, nome });
         return;
       }
       if (preco === undefined) problemas.push('falta o preço');
-      else if (Number.isNaN(preco) || preco <= 0) problemas.push(`preço inválido ("${precoTexto}")`);
+      else if (Number.isNaN(preco) || preco <= 0)
+        problemas.push(`preço inválido ("${precoTexto}")`);
       if (estoque === undefined) problemas.push('falta o estoque');
-      else if (Number.isNaN(estoque) || !Number.isInteger(estoque) || estoque < 0) {
-        problemas.push(`estoque inválido ("${estoqueTexto}"; use número inteiro, 0 ou mais)`);
+      else if (
+        Number.isNaN(estoque) ||
+        !Number.isInteger(estoque) ||
+        estoque < 0
+      ) {
+        problemas.push(
+          `estoque inválido ("${estoqueTexto}"; use número inteiro, 0 ou mais)`,
+        );
       }
     } else {
       // Produto marcado como "não vende": preço e estoque, se informados, precisam ser válidos.
-      if (preco !== undefined && (Number.isNaN(preco) || preco <= 0)) problemas.push(`preço inválido ("${precoTexto}")`);
-      if (estoque !== undefined && (Number.isNaN(estoque) || !Number.isInteger(estoque) || estoque < 0)) {
+      if (preco !== undefined && (Number.isNaN(preco) || preco <= 0))
+        problemas.push(`preço inválido ("${precoTexto}")`);
+      if (
+        estoque !== undefined &&
+        (Number.isNaN(estoque) || !Number.isInteger(estoque) || estoque < 0)
+      ) {
         problemas.push(`estoque inválido ("${estoqueTexto}")`);
       }
     }
 
     if (problemas.length > 0) {
-      resultado.erros.push(`Linha ${linha} (${nome || 'sem nome'}): ${problemas.join('; ')}.`);
+      resultado.erros.push(
+        `Linha ${linha} (${nome || 'sem nome'}): ${problemas.join('; ')}.`,
+      );
       return;
     }
 

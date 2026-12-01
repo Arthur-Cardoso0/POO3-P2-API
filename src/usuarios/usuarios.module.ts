@@ -1,5 +1,8 @@
 import { Module } from '@nestjs/common';
-import { UsuarioRepository, PrismaUsuarioRepository } from './usuarios.repository.js';
+import {
+  UsuarioRepository,
+  PrismaUsuarioRepository,
+} from './usuarios.repository.js';
 import { UsuariosController } from './usuarios.controller.js';
 import { UsuariosService } from './usuarios.service.js';
 

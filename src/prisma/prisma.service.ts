@@ -12,7 +12,9 @@ export class PrismaService
       adapter: new PrismaPg({
         connectionString: process.env.DATABASE_URL,
         // Opcional: limite de conexões simultâneas (útil em planos gratuitos de hospedagem).
-        ...(process.env.DB_POOL_MAX ? { max: Number(process.env.DB_POOL_MAX) } : {}),
+        ...(process.env.DB_POOL_MAX
+          ? { max: Number(process.env.DB_POOL_MAX) }
+          : {}),
       }),
     });
   }

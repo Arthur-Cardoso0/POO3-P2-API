@@ -1,7 +1,18 @@
-import { Body, Controller, Get, HttpCode, Patch, Post, Req } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  Patch,
+  Post,
+  Req,
+} from '@nestjs/common';
 import { UsuariosService } from '../usuarios/usuarios.service.js';
 import {
-  loginSchema, trocarSenhaSchema, type LoginDto, type TrocarSenhaDto,
+  loginSchema,
+  trocarSenhaSchema,
+  type LoginDto,
+  type TrocarSenhaDto,
 } from '../usuarios/usuarios.schemas.js';
 import { PermitirComSenhaProvisoria, Public } from './auth.decorators.js';
 import type { RequestAutenticada } from './auth.guard.js';
@@ -33,6 +44,10 @@ export class AuthController {
     @Body({ schema: trocarSenhaSchema }) dto: TrocarSenhaDto,
     @Req() req: RequestAutenticada,
   ) {
-    return this.auth.trocarSenha(req.usuario!.id, dto.senhaAtual, dto.novaSenha);
+    return this.auth.trocarSenha(
+      req.usuario!.id,
+      dto.senhaAtual,
+      dto.novaSenha,
+    );
   }
 }

@@ -4,7 +4,12 @@ import { paginar, type PaginatedResponse } from '../common/pagination.js';
 import { RepositorioBase, type IListavel } from '../common/repository.js';
 import type { Prisma } from '../generated/prisma/client.js';
 import { PrismaService } from '../prisma/prisma.service.js';
-import type { FiltroPedidos, NovoPedido, Pedido, StatusPedido } from './pedidos.types.js';
+import type {
+  FiltroPedidos,
+  NovoPedido,
+  Pedido,
+  StatusPedido,
+} from './pedidos.types.js';
 
 export abstract class PedidoRepository
   extends RepositorioBase<Pedido, NovoPedido>
@@ -18,7 +23,10 @@ export abstract class PedidoRepository
 }
 
 const incluirItens = {
-  itens: { include: { produto: { select: { nome: true } } }, orderBy: { id: 'asc' } },
+  itens: {
+    include: { produto: { select: { nome: true } } },
+    orderBy: { id: 'asc' },
+  },
 } as const;
 type LinhaPedido = Prisma.PedidoGetPayload<{ include: typeof incluirItens }>;
 
@@ -51,7 +59,10 @@ export class PrismaPedidoRepository extends PedidoRepository {
   }
 
   async buscarPorId(id: number) {
-    const linha = await this.prisma.pedido.findUnique({ where: { id }, include: incluirItens });
+    const linha = await this.prisma.pedido.findUnique({
+      where: { id },
+      include: incluirItens,
+    });
     return linha ? paraPedido(linha) : null;
   }
 
@@ -81,7 +92,11 @@ export class PrismaPedidoRepository extends PedidoRepository {
           data: { estoque: { decrement: item.quantidade } },
         });
         if (baixa.count === 0) {
-          throw new EstoqueInsuficienteError(produto.nome, produto.estoque, item.quantidade);
+          throw new EstoqueInsuficienteError(
+            produto.nome,
+            produto.estoque,
+            item.quantidade,
+          );
         }
 
         const preco = produto.preco.toNumber();

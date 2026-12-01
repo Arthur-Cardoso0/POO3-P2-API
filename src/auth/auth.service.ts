@@ -1,5 +1,9 @@
 import { Injectable } from '@nestjs/common';
-import { BusinessRuleError, NotFoundError, UnauthorizedError } from '../common/errors.js';
+import {
+  BusinessRuleError,
+  NotFoundError,
+  UnauthorizedError,
+} from '../common/errors.js';
 import { UsuarioRepository } from '../usuarios/usuarios.repository.js';
 import { hashSenha, verificarSenha } from './password.hasher.js';
 import { TokenService } from './token.service.js';
@@ -38,12 +42,20 @@ export class AuthService {
     if (senhaAtual === novaSenha) {
       throw new BusinessRuleError('A nova senha deve ser diferente da atual.');
     }
-    await this.usuarios.atualizarSenha(usuarioId, await hashSenha(novaSenha), false);
+    await this.usuarios.atualizarSenha(
+      usuarioId,
+      await hashSenha(novaSenha),
+      false,
+    );
 
     const { senha: _senha, ...publico } = usuario;
     return {
       // Novo token, já sem a marca de "senha provisória"
-      token: this.tokens.gerar({ id: usuario.id, perfil: usuario.perfil, trocarSenha: false }),
+      token: this.tokens.gerar({
+        id: usuario.id,
+        perfil: usuario.perfil,
+        trocarSenha: false,
+      }),
       usuario: { ...publico, deveTrocarSenha: false },
     };
   }

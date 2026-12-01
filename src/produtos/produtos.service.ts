@@ -2,7 +2,11 @@ import { Injectable } from '@nestjs/common';
 import { NotFoundError } from '../common/errors.js';
 import { CategoriaRepository } from '../categorias/categorias.js';
 import { ProdutoRepository } from './produtos.repository.js';
-import type { AtualizarProdutoDto, CriarProdutoDto, FiltroProdutosDto } from './produtos.schemas.js';
+import type {
+  AtualizarProdutoDto,
+  CriarProdutoDto,
+  FiltroProdutosDto,
+} from './produtos.schemas.js';
 
 @Injectable()
 export class ProdutosService {
@@ -34,7 +38,8 @@ export class ProdutosService {
 
   async atualizar(id: number, dto: AtualizarProdutoDto) {
     await this.produtos.obter(id);
-    if (dto.categoriaId !== undefined) await this.categorias.obter(dto.categoriaId);
+    if (dto.categoriaId !== undefined)
+      await this.categorias.obter(dto.categoriaId);
     return this.produtos.atualizar(id, dto);
   }
 
